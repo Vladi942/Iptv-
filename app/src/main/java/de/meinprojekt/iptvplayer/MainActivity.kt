@@ -135,7 +135,7 @@ fun IptvApp() {
     fun applyOrder(list: List<Channel>, orderKeys: List<String>, keySelector: (Channel) -> String): List<Channel> {
         if (orderKeys.isEmpty()) return list
         val pos = orderKeys.withIndex().associate { it.value to it.index }
-        return list.sortedWith(compareBy({ pos[keySelector(it)] ?: Int.MAX_VALUE }))
+        return list.sortedWith(compareBy { pos[keySelector(it)] ?: Int.MAX_VALUE })
     }
 
     fun toggleFavorite(channel: Channel) {
