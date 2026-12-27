@@ -68,8 +68,8 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.12.0")
 
     // Sender-Logos (Coil 3)
-    implementation("io.coil-kt.coil3:coil-compose:3.7.0")
-    implementation("io.coil-kt.coil3:coil-network-okhttp:3.7.0")
+    implementation("io.coil-kt.coil3:coil-compose:3.5.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.5.0")
 
     // HTTP & Coroutines
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
