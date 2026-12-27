@@ -135,7 +135,7 @@ fun IptvApp() {
     fun applyOrder(list: List<Channel>, orderKeys: List<String>, keySelector: (Channel) -> String): List<Channel> {
         if (orderKeys.isEmpty()) return list
         val pos = orderKeys.withIndex().associate { it.value to it.index }
-        return list.sortedWith(compareBy { pos[keySelector(it)] ?: Int.MAX_VALUE })
+        return list.sortedBy { pos[keySelector(it)] ?: Int.MAX_VALUE }
     }
 
     fun toggleFavorite(channel: Channel) {
@@ -266,7 +266,6 @@ fun IptvApp() {
         return byId ?: epgMap[ch.name.lowercase(Locale.ROOT)].orEmpty()
     }
 
-    // Initiales Laden aller gespeicherten Playlists + EPG-Cache + WorkManager
     LaunchedEffect(Unit) {
         val loadedMap = withContext(Dispatchers.IO) {
             val map = mutableMapOf<String, List<Channel>>()
@@ -287,7 +286,6 @@ fun IptvApp() {
         isInitialLoaded = true
     }
 
-    // Sichtbare Senderliste je nach aktiver Playlist
     val baseChannels = remember(channelsByPlaylist, settings.activePlaylistId) {
         if (settings.activePlaylistId == AppSettings.ALL_PLAYLISTS_ID) {
             channelsByPlaylist.values.flatten()
@@ -296,7 +294,6 @@ fun IptvApp() {
         }
     }
 
-    // Letztgesehenen Kanal beim App-Start automatisch aktivieren
     LaunchedEffect(isInitialLoaded) {
         if (isInitialLoaded && !hasAutoStarted && settings.autoPlayLastChannel && settings.lastChannelUrl.isNotBlank()) {
             hasAutoStarted = true
@@ -334,7 +331,6 @@ fun IptvApp() {
         }
     }
 
-    // Vollbild-Player wenn Kanal aktiv
     val playingChannel = activeChannel
     if (playingChannel != null) {
         val playlistCorr = playlists.firstOrNull { it.id == playingChannel.playlistId }
@@ -523,7 +519,6 @@ fun IptvApp() {
         }
     }
 
-    // Dialog: Mehrere Wiedergabelisten verwalten
     if (showPlaylistsDialog) {
         PlaylistsDialog(
             playlists = playlists,
@@ -580,7 +575,6 @@ fun IptvApp() {
         )
     }
 
-    // Dialog: EPG & Catch-Up pro Sender
     epgDialogChannel?.let { ch ->
         val programs = findEpgForChannel(ch)
         val nowMs = System.currentTimeMillis()
@@ -643,7 +637,6 @@ fun IptvApp() {
         )
     }
 
-    // Dialog: Einstellungen
     if (showSettingsDialog) {
         SettingsDialog(
             settings = settings,
