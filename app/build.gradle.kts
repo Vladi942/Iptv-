@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace = "de.meinprojekt.iptvplayer"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "de.meinprojekt.iptvplayer"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
     }
@@ -52,8 +52,8 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
-    implementation("androidx.core:core-ktx:1.16.0")
-    implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
 
@@ -65,7 +65,7 @@ dependencies {
     implementation("androidx.media3:media3-ui:$media3Version")
 
     // Hintergrund-EPG-Aktualisierung
-    implementation("androidx.work:work-runtime-ktx:2.12.0")
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
 
     // Sender-Logos (Coil 3)
     implementation("io.coil-kt.coil3:coil-compose:3.5.0")
